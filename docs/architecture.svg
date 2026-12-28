@@ -1,0 +1,211 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720" width="1280" height="720" role="img" aria-labelledby="t d">
+  <title id="t">Capacitaciones SST architecture</title>
+  <desc id="d">React single-page app with role-guarded routes. Login and confirmation pages use Supabase Auth; the course page reads the local PDF with pdfjs-dist and react-pageflip; the quiz page reads app_settings and writes quiz_attempts and quiz_answers; admin pages read profiles and attempts, update pass_threshold and export a PDF. Supabase Postgres tables are reached through PostgREST. The static build is deployed on Vercel with an SPA rewrite.</desc>
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#08101F"/>
+      <stop offset="1" stop-color="#0E1D33"/>
+    </linearGradient>
+    <radialGradient id="glowA" cx="0.9" cy="0.04" r="0.55">
+      <stop offset="0" stop-color="#60A5FA" stop-opacity="0.26"/>
+      <stop offset="1" stop-color="#60A5FA" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="glowB" cx="0.04" cy="0.98" r="0.5">
+      <stop offset="0" stop-color="#22D3EE" stop-opacity="0.16"/>
+      <stop offset="1" stop-color="#22D3EE" stop-opacity="0"/>
+    </radialGradient>
+    <pattern id="dots" width="32" height="32" patternUnits="userSpaceOnUse">
+      <circle cx="16" cy="16" r="1" fill="#FFFFFF" fill-opacity="0.06"/>
+    </pattern>
+    <marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#93C5FD"/>
+    </marker>
+    <marker id="arrC" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#67E8F9"/>
+    </marker>
+    <style>
+      .sans { font-family: 'Segoe UI', system-ui, -apple-system, sans-serif; }
+      .mono { font-family: 'Cascadia Mono', Consolas, 'DejaVu Sans Mono', monospace; }
+      .h1 { font-size: 28px; font-weight: 700; fill: #F8FAFC; }
+      .sub { font-size: 15px; fill: #94A3B8; }
+      .kicker { font-size: 12.5px; font-weight: 700; letter-spacing: 1.6px; fill: #93C5FD; }
+      .kickerC { font-size: 12.5px; font-weight: 700; letter-spacing: 1.6px; fill: #67E8F9; }
+      .box { fill: #FFFFFF; fill-opacity: 0.045; stroke: #FFFFFF; stroke-opacity: 0.16; stroke-width: 1.3; }
+      .boxA { fill: #60A5FA; fill-opacity: 0.10; stroke: #93C5FD; stroke-opacity: 0.8; stroke-width: 1.5; }
+      .inner { fill: #FFFFFF; fill-opacity: 0.04; stroke: #FFFFFF; stroke-opacity: 0.13; stroke-width: 1; }
+      .innerA { fill: #60A5FA; fill-opacity: 0.08; stroke: #93C5FD; stroke-opacity: 0.45; stroke-width: 1; }
+      .title { font-size: 16.5px; font-weight: 700; fill: #F8FAFC; }
+      .titleS { font-size: 14px; font-weight: 700; fill: #F8FAFC; }
+      .muted { font-size: 12.5px; fill: #94A3B8; }
+      .small { font-size: 12px; fill: #B6C2D4; }
+      .code { font-size: 12px; fill: #BFDBFE; }
+      .codeC { font-size: 12px; fill: #A5F3FC; }
+      .codeS { font-size: 11px; fill: #BFDBFE; }
+      .plain { font-size: 12.5px; fill: #CBD5E1; }
+      .pill { fill: #60A5FA; fill-opacity: 0.14; stroke: #93C5FD; stroke-opacity: 0.65; stroke-width: 1; }
+      .pillC { fill: #22D3EE; fill-opacity: 0.12; stroke: #67E8F9; stroke-opacity: 0.65; stroke-width: 1; }
+      .pillT { font-size: 11.5px; font-weight: 600; fill: #E2E8F0; }
+      .flow { stroke: #93C5FD; stroke-width: 2.1; fill: none; marker-end: url(#arr); }
+      .flowC { stroke: #67E8F9; stroke-width: 2.1; fill: none; marker-end: url(#arrC); }
+      .edgeLabel { font-size: 11.5px; fill: #A5B4CE; }
+    </style>
+  </defs>
+
+  <rect width="1280" height="720" fill="url(#bg)"/>
+  <rect width="1280" height="720" fill="url(#glowA)"/>
+  <rect width="1280" height="720" fill="url(#glowB)"/>
+  <rect width="1280" height="720" fill="url(#dots)"/>
+
+  <!-- header -->
+  <rect x="44" y="28" width="12" height="12" rx="3" fill="#93C5FD"/>
+  <text x="68" y="39" class="sans kicker">ARCHITECTURE</text>
+  <text x="44" y="77" class="sans h1">Capacitaciones SST — React SPA for workplace safety training</text>
+  <text x="44" y="102" class="sans sub">React 19 · Vite 6 · Tailwind CSS 4 · React Router 7 · Supabase JS (Auth + Postgres) · Spanish UI</text>
+
+  <!-- column kickers -->
+  <text x="44" y="140" class="sans kicker">01 · BROWSER · ROUTES</text>
+  <text x="286" y="140" class="sans kicker">02 · PAGES (src/pages)</text>
+  <text x="640" y="140" class="sans kickerC">03 · SUPABASE PROJECT</text>
+  <text x="920" y="140" class="sans kicker">04 · BUILD &amp; HOSTING</text>
+
+  <!-- col 1: routes -->
+  <rect class="boxA" x="44" y="158" width="206" height="482" rx="16"/>
+  <text x="60" y="186" class="sans title">App.jsx router</text>
+  <text x="60" y="206" class="sans muted">AuthProvider + Suspense</text>
+  <text x="60" y="222" class="sans muted">GlassBackground shell</text>
+
+  <rect class="inner" x="58" y="238" width="178" height="94" rx="10"/>
+  <text x="70" y="258" class="mono code">/</text>
+  <text x="70" y="274" class="sans small">LandingPage</text>
+  <text x="70" y="292" class="mono code">/login · /auth/confirm</text>
+  <text x="70" y="308" class="sans small">LoginPage, ConfirmEmail</text>
+
+  <rect class="innerA" x="58" y="342" width="178" height="96" rx="10"/>
+  <text x="70" y="362" class="mono code">/course</text>
+  <text x="70" y="378" class="sans small">CoursePage</text>
+  <text x="70" y="394" class="mono code">/quiz</text>
+  <text x="70" y="410" class="sans small">QuizPage</text>
+  <text x="70" y="428" class="sans muted">RequireAuth · needs session</text>
+
+  <rect class="innerA" x="58" y="448" width="178" height="54" rx="10"/>
+  <text x="70" y="468" class="mono code">/results</text>
+  <text x="70" y="486" class="sans small">ResultsPage · RequireAuth</text>
+
+  <rect class="innerA" x="58" y="512" width="178" height="110" rx="10"/>
+  <text x="70" y="532" class="mono code">/admin</text>
+  <text x="70" y="548" class="sans small">AdminPage</text>
+  <text x="70" y="564" class="mono code">/admin/questions</text>
+  <text x="70" y="580" class="sans small">AdminQuestionsPage</text>
+  <text x="70" y="598" class="sans muted">RequireAdmin</text>
+  <text x="70" y="612" class="sans muted">role === 'admin'</text>
+
+  <text x="58" y="634" class="sans muted">Non-admins → /course</text>
+
+  <!-- col 2: pages -->
+  <rect class="box" x="286" y="158" width="314" height="102" rx="14"/>
+  <text x="302" y="184" class="sans title">LoginPage · ConfirmEmailPage</text>
+  <text x="302" y="204" class="mono codeS">supabase.auth.signInWithPassword()</text>
+  <text x="302" y="220" class="mono codeS">supabase.auth.signUp() → email confirm</text>
+  <text x="302" y="236" class="sans small">reads profiles.role → /admin or /course</text>
+
+  <rect class="box" x="286" y="272" width="314" height="104" rx="14"/>
+  <rect x="286" y="272" width="5" height="104" rx="2.5" fill="#60A5FA"/>
+  <text x="302" y="298" class="sans title">CoursePage</text>
+  <text x="302" y="318" class="mono codeS">pdfjs-dist + react-pageflip</text>
+  <text x="302" y="334" class="sans small">renders /course.pdf page by page</text>
+  <text x="302" y="350" class="sans small">localStorage course_completed = true</text>
+  <text x="302" y="366" class="sans muted">no database call · quiz gate</text>
+
+  <rect class="box" x="286" y="388" width="314" height="118" rx="14"/>
+  <rect x="286" y="388" width="5" height="118" rx="2.5" fill="#22D3EE"/>
+  <text x="302" y="414" class="sans title">QuizPage</text>
+  <text x="302" y="434" class="sans small">loads 21 questions from /questions.json</text>
+  <text x="302" y="452" class="sans small">reads app_settings.pass_threshold (70)</text>
+  <text x="302" y="470" class="sans small">inserts quiz_attempts + quiz_answers</text>
+  <text x="302" y="488" class="mono codeC">navigate('/results', { state })</text>
+
+  <rect class="box" x="286" y="518" width="314" height="122" rx="14"/>
+  <rect x="286" y="518" width="5" height="122" rx="2.5" fill="#A78BFA"/>
+  <text x="302" y="544" class="sans title">AdminPage · AdminQuestionsPage</text>
+  <text x="302" y="564" class="sans small">profiles, quiz_attempts, quiz_answers,</text>
+  <text x="302" y="580" class="sans small">app_settings → dashboard + per-answer view</text>
+  <text x="302" y="598" class="sans small">updates pass_threshold (id = 1)</text>
+  <text x="302" y="616" class="mono codeS">exportPdf(): jsPDF + jspdf-autotable</text>
+  <text x="302" y="632" class="sans muted">Questions page is a read-only view of the bank</text>
+
+  <!-- col 3: supabase -->
+  <rect class="box" x="640" y="158" width="246" height="482" rx="16"/>
+  <rect x="640" y="158" width="5" height="482" rx="2.5" fill="#67E8F9"/>
+  <text x="660" y="186" class="sans title">Supabase JS client</text>
+  <text x="660" y="204" class="mono codeC">src/lib/supabaseClient.js</text>
+
+  <rect class="inner" x="656" y="218" width="214" height="120" rx="12"/>
+  <text x="670" y="242" class="sans titleS">Supabase Auth</text>
+  <text x="670" y="262" class="sans small">email + password sessions</text>
+  <text x="670" y="279" class="sans small">onAuthStateChange listener</text>
+  <text x="670" y="296" class="sans small">/auth/confirm verifies email</text>
+  <text x="670" y="318" class="mono codeC">auth.users → user.id</text>
+
+  <rect class="inner" x="656" y="352" width="214" height="274" rx="12"/>
+  <text x="670" y="376" class="sans titleS">Postgres via PostgREST</text>
+  <rect class="pill" x="670" y="388" width="186" height="34" rx="8"/>
+  <text x="680" y="403" class="mono codeC">profiles</text>
+  <text x="680" y="417" class="sans muted">id, role ('admin' / user), …</text>
+  <rect class="pill" x="670" y="428" width="186" height="34" rx="8"/>
+  <text x="680" y="443" class="mono codeC">quiz_attempts</text>
+  <text x="680" y="457" class="sans muted">user_id, score, total, passed</text>
+  <rect class="pill" x="670" y="466" width="186" height="44" rx="8"/>
+  <text x="680" y="480" class="mono codeC">quiz_answers</text>
+  <text x="680" y="492" class="sans" font-size="10.5" fill="#94A3B8">attempt_id, question_id,</text>
+  <text x="680" y="504" class="sans" font-size="10.5" fill="#94A3B8">selected_option, correct</text>
+  <rect class="pill" x="670" y="516" width="186" height="36" rx="8"/>
+  <text x="680" y="531" class="mono codeC">app_settings</text>
+  <text x="680" y="545" class="sans muted">id = 1, pass_threshold</text>
+  <text x="670" y="572" class="sans muted">quiz_attempts.user_id points to</text>
+  <text x="670" y="588" class="sans muted">auth.users, not profiles: the</text>
+  <text x="670" y="604" class="sans muted">admin page joins them in JS</text>
+  <text x="670" y="620" class="sans muted">(no foreign key for embedding).</text>
+
+  <!-- col 4: build & hosting -->
+  <rect class="box" x="920" y="158" width="316" height="226" rx="16"/>
+  <text x="938" y="186" class="sans title">Vite build → Vercel</text>
+  <text x="938" y="208" class="mono code">pnpm dev · pnpm build · pnpm lint</text>
+  <text x="938" y="226" class="mono code">pnpm preview</text>
+  <text x="938" y="252" class="mono code">vercel.json: /(.*) → /index.html</text>
+  <text x="938" y="270" class="sans muted">SPA rewrite so deep links resolve</text>
+  <text x="938" y="296" class="mono code">VITE_SUPABASE_URL</text>
+  <text x="938" y="314" class="mono code">VITE_SUPABASE_ANON_KEY</text>
+  <text x="938" y="332" class="sans muted">inlined at build time from .env</text>
+  <text x="938" y="352" class="sans muted">.env is gitignored; .env.example</text>
+  <text x="938" y="368" class="sans muted">lists both variable names</text>
+
+  <rect class="box" x="920" y="402" width="316" height="238" rx="16"/>
+  <text x="938" y="430" class="sans title">Static assets (public/)</text>
+  <text x="938" y="454" class="mono code">course.pdf</text>
+  <text x="938" y="470" class="sans muted">training material rendered by CoursePage</text>
+  <text x="938" y="494" class="mono code">questions.json</text>
+  <text x="938" y="510" class="sans muted">question bank: 21 items with options,</text>
+  <text x="938" y="526" class="sans muted">correctIndex and question text</text>
+  <text x="938" y="550" class="mono code">favicon.png</text>
+  <text x="938" y="576" class="sans muted">No backend code lives in this repo, and</text>
+  <text x="938" y="592" class="sans muted">no SQL migrations or RLS policies are</text>
+  <text x="938" y="608" class="sans muted">included — they are managed in Supabase.</text>
+  <text x="938" y="628" class="sans muted">The anon key is public by design.</text>
+
+  <!-- connectors -->
+  <path class="flow" d="M250 350 L 282 350"/>
+
+  <path class="flowC" d="M600 210 L 636 222"/>
+  <text x="608" y="204" class="sans edgeLabel">auth</text>
+
+  <path class="flowC" d="M600 446 C 618 446, 620 430, 636 424"/>
+
+  <path class="flowC" d="M600 580 L 636 570"/>
+
+  <path class="flowC" d="M886 250 L 916 250"/>
+
+  <!-- footer -->
+  <text x="44" y="674" class="mono" font-size="12" fill="#7C8BA1">Source of truth: docs/architecture.svg · src/App.jsx · src/lib/auth.jsx · src/lib/supabaseClient.js · src/pages/*.jsx · public/questions.json (21 questions)</text>
+  <text x="44" y="696" class="mono" font-size="12" fill="#7C8BA1">UI copy is Spanish (Colombian workplace safety induction). Deploy target: Vercel static hosting + SPA rewrite.</text>
+  <text x="1236" y="696" class="mono" font-size="12" fill="#7C8BA1" text-anchor="end">Capacitaciones SST</text>
+</svg>

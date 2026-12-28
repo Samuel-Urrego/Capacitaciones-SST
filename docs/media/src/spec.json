@@ -1,0 +1,66 @@
+{
+  "repo": "Capacitaciones-SST",
+  "accent": "#60A5FA",
+  "accent2": "#22D3EE",
+  "poster_time": 11.9,
+  "durations": {"title": 2.9, "cards": 4.4, "pipeline": 5.4, "stack": 3.0, "cta": 2.4},
+  "scenes": {
+    "title": {
+      "kicker": "OVERVIEW  ·  CAPACITACIONES-SST",
+      "lines": [{"text": "Capacitaciones SST", "size": 96}],
+      "tagline": "A React + Supabase web app for workplace safety (SST) training: flip through the course PDF, pass the quiz, and let admins track every attempt.",
+      "footer": "React 19  ·  Vite 6  ·  Tailwind CSS 4  ·  Supabase  ·  Spanish UI"
+    },
+    "cards": {
+      "kicker": "WHAT IT DOES",
+      "heading": "Guided safety training, from PDF to score",
+      "items": [
+        {"title": "Read the course", "body": "CoursePage renders public/course.pdf page by page with pdfjs-dist and react-pageflip; finishing the flipbook unlocks the quiz."},
+        {"title": "Take the quiz", "body": "21 multiple-choice questions from public/questions.json are scored in the browser against the admin-configured pass threshold (default 70%)."},
+        {"title": "Track and export", "body": "Admins see profiles, attempts and per-answer details, edit the threshold, and export an attempts report as PDF with jsPDF."}
+      ],
+      "footer": "Supabase Auth + Postgres: profiles · quiz_attempts · quiz_answers · app_settings  ·  role-guarded routes"
+    },
+    "pipeline": {
+      "kicker": "USER FLOW",
+      "heading": "From landing page to certification",
+      "nodes": [
+        {"title": "Landing", "sub": "start training"},
+        {"title": "Sign in", "sub": "Supabase Auth"},
+        {"title": "Course", "sub": "PDF flipbook"},
+        {"title": "Quiz", "sub": "21 questions"},
+        {"title": "Results", "sub": "score vs threshold"}
+      ],
+      "captions": [
+        {"text": "The landing page presents the induction and links to /course; login and sign-up go through Supabase Auth."},
+        {"text": "AuthProvider keeps the session, loads the user's profile and role, and guards /course, /quiz, /results and /admin."},
+        {"text": "CoursePage loads /course.pdf with pdfjs-dist, flips page by page and stores course_completed in localStorage."},
+        {"text": "QuizPage saves an attempt plus each answer to Supabase, then shows the percentage on a ring chart."},
+        {"text": "ResultsPage reports pass or fail against pass_threshold; admins review attempts at /admin and export them to PDF."}
+      ],
+      "footer": "pnpm dev   ·   pnpm build   ·   SPA rewrite for Vercel in vercel.json"
+    },
+    "stack": {
+      "kicker": "STACK & QUICKSTART",
+      "heading": "Vite + React on top of Supabase",
+      "chips": ["React 19", "Vite 6", "Tailwind CSS 4", "React Router 7", "Supabase JS", "pdfjs-dist", "react-pageflip", "jsPDF + AutoTable", "pptx-preview", "jszip", "ESLint 9", "Vercel"],
+      "terminal_title": "terminal — local dev",
+      "lines": [
+        {"text": "pnpm install", "kind": "cmd"},
+        {"text": "pnpm dev", "kind": "cmd"},
+        {"text": "<- Vite dev server at localhost:5173", "kind": "comment"},
+        {"text": "pnpm build", "kind": "cmd"},
+        {"text": "<- production bundle in dist/", "kind": "comment"}
+      ],
+      "footer": "Env (.env): VITE_SUPABASE_URL · VITE_SUPABASE_ANON_KEY  (never commit real keys)"
+    },
+    "cta": {
+      "kicker": "WEB APP  ·  REACT + SUPABASE",
+      "heading": "Training that ends in a score.",
+      "sub": "github.com/Samuel-Urrego/Capacitaciones-SST",
+      "button": "Read the README",
+      "facts": ["React 19 + Vite 6", "Supabase Auth", "21-question quiz"]
+    }
+  },
+  "cta_footer": "Capacitaciones SST overview  ·  rendered from docs/media/src/spec.json"
+}
