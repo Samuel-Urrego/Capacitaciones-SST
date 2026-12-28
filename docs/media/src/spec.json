@@ -1,25 +1,23 @@
 {
   "repo": "Capacitaciones-SST",
-  "accent": "#60A5FA",
-  "accent2": "#22D3EE",
-  "poster_time": 11.9,
-  "durations": {"title": 2.9, "cards": 4.4, "pipeline": 5.4, "stack": 3.0, "cta": 2.4},
+  "accent": "#38BDF8",
+  "accent2": "#818CF8",
+  "bg": ["#07101F", "#0E1B2E"],
+  "durations": {"title": 2.7, "pipeline": 5.0, "highlights": 3.5, "cta": 2.25},
+  "poster_time": 7.0,
+  "brand": {"type": "image", "path": "../../../public/favicon.png", "mode": "mark"},
+  "pipeline_tag": "pipeline",
   "scenes": {
     "title": {
       "kicker": "OVERVIEW  ·  CAPACITACIONES-SST",
-      "lines": [{"text": "Capacitaciones SST", "size": 96}],
-      "tagline": "A React + Supabase web app for workplace safety (SST) training: flip through the course PDF, pass the quiz, and let admins track every attempt.",
-      "footer": "React 19  ·  Vite 6  ·  Tailwind CSS 4  ·  Supabase  ·  Spanish UI"
-    },
-    "cards": {
-      "kicker": "WHAT IT DOES",
-      "heading": "Guided safety training, from PDF to score",
-      "items": [
-        {"title": "Read the course", "body": "CoursePage renders public/course.pdf page by page with pdfjs-dist and react-pageflip; finishing the flipbook unlocks the quiz."},
-        {"title": "Take the quiz", "body": "21 multiple-choice questions from public/questions.json are scored in the browser against the admin-configured pass threshold (default 70%)."},
-        {"title": "Track and export", "body": "Admins see profiles, attempts and per-answer details, edit the threshold, and export an attempts report as PDF with jsPDF."}
-      ],
-      "footer": "Supabase Auth + Postgres: profiles · quiz_attempts · quiz_answers · app_settings  ·  role-guarded routes"
+      "lines": [{"text": "Capacitaciones SST", "size": 92}],
+      "tagline": "A React + Supabase web app for workplace safety (SST) training: read the PDF course, pass the quiz, track every attempt.",
+      "tag_size": 24,
+      "tag_w": 700,
+      "footer": "React 19  ·  Vite 6  ·  Tailwind CSS 4  ·  Supabase  ·  Spanish UI",
+      "slug": "github.com/Samuel-Urrego/Capacitaciones-SST",
+      "brand_cx": 1012,
+      "brand_cy": 336
     },
     "pipeline": {
       "kicker": "USER FLOW",
@@ -40,19 +38,24 @@
       ],
       "footer": "pnpm dev   ·   pnpm build   ·   SPA rewrite for Vercel in vercel.json"
     },
-    "stack": {
-      "kicker": "STACK & QUICKSTART",
-      "heading": "Vite + React on top of Supabase",
-      "chips": ["React 19", "Vite 6", "Tailwind CSS 4", "React Router 7", "Supabase JS", "pdfjs-dist", "react-pageflip", "jsPDF + AutoTable", "pptx-preview", "jszip", "ESLint 9", "Vercel"],
+    "highlights": {
+      "kicker": "HIGHLIGHTS & TOOLS",
+      "heading": "Guided training, from PDF to admin report",
+      "items": [
+        {"title": "Flip-book course viewer", "body": "CoursePage renders course.pdf with pdfjs-dist + react-pageflip; the last page unlocks the quiz."},
+        {"title": "21-question quiz", "body": "Score saved to quiz_attempts / quiz_answers; the pass threshold lives in app_settings (default 70)."},
+        {"title": "Admin dashboard + PDF export", "body": "Attempts, per-answer detail, editable threshold and a jsPDF report; guarded by profiles.role."}
+      ],
       "terminal_title": "terminal — local dev",
       "lines": [
-        {"text": "pnpm install", "kind": "cmd"},
+        {"text": "pnpm install --frozen-lockfile", "kind": "cmd"},
         {"text": "pnpm dev", "kind": "cmd"},
-        {"text": "<- Vite dev server at localhost:5173", "kind": "comment"},
         {"text": "pnpm build", "kind": "cmd"},
-        {"text": "<- production bundle in dist/", "kind": "comment"}
+        {"text": "-> production bundle in dist/", "kind": "out"}
       ],
-      "footer": "Env (.env): VITE_SUPABASE_URL · VITE_SUPABASE_ANON_KEY  (never commit real keys)"
+      "chips_label": "STACK",
+      "chips": ["React 19", "Vite 6", "Tailwind CSS 4", "Supabase Auth", "pdfjs-dist", "jsPDF"],
+      "footer": "Verified locally: pnpm build passes · pnpm lint 0 errors, 1 warning"
     },
     "cta": {
       "kicker": "WEB APP  ·  REACT + SUPABASE",
@@ -61,6 +64,5 @@
       "button": "Read the README",
       "facts": ["React 19 + Vite 6", "Supabase Auth", "21-question quiz"]
     }
-  },
-  "cta_footer": "Capacitaciones SST overview  ·  rendered from docs/media/src/spec.json"
+  }
 }

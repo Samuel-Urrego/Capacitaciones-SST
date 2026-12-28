@@ -14,9 +14,9 @@
 
 </div>
 
-[![Capacitaciones SST overview video](docs/media/capacitaciones-sst-overview.png)](docs/media/capacitaciones-sst-overview.mp4)
+![](https://github.com/user-attachments/assets/9d117e75-0123-4936-b0d9-353f69af8f65)
 
-> Click the poster to play the 18-second overview (`docs/media/capacitaciones-sst-overview.mp4`).
+*13-second overview · [repo-hosted MP4 backup](docs/media/capacitaciones-sst-overview.mp4) · [poster](docs/media/capacitaciones-sst-overview.png) · [rendering recipe](docs/media/src/) · attachment hosted in [issue #1](https://github.com/Samuel-Urrego/Capacitaciones-SST/issues/1)*
 
 ## What it is
 
